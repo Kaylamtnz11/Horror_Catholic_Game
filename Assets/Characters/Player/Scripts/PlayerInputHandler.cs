@@ -27,7 +27,6 @@ public class PlayerInputHandler : MonoBehaviour
         _playerStateMachine = GetComponent<PlayerStateMachine>();
     }
 
-    // Update is called once per frame
     void Update()
     {
         HandleMovementInput();

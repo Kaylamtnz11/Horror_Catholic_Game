@@ -5,7 +5,6 @@ public class RunState : PlayerState
 {
     public RunState(PlayerContext context, PlayerStateMachine.EPlayerState stateKey) : base(context, stateKey) { }
 
-
     private Vector3 _moveDir;
     private Vector3 _targetRotDir;
 
@@ -25,6 +24,7 @@ public class RunState : PlayerState
     {
         HandleMovement();
         HandleRotation();
+        HandleAnimations();
         Context.PlayerRb.angularVelocity = Vector3.zero;
     }
 
@@ -39,10 +39,6 @@ public class RunState : PlayerState
     #endregion 
 
 
-
-
-
-
     #region Run Logic
     private void HandleMovement()
     {
@@ -52,8 +48,6 @@ public class RunState : PlayerState
         _moveDir.Normalize();
 
         Context.PlayerRb.MovePosition(Context.PlayerRb.position + _moveDir * Context.PlayerSpeed * Time.fixedDeltaTime);
-
-        HandleAnimations();
     }
 
     private void HandleRotation()
@@ -76,7 +70,7 @@ public class RunState : PlayerState
 
     public void HandleAnimations()
     {
-
+        Context.PlayerAnimatorManager.UpdateAnimationMovementParameters(0, Context.MoveAmount);
     }
     #endregion
 

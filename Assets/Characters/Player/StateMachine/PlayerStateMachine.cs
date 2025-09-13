@@ -18,6 +18,7 @@ public class PlayerStateMachine : StateManager<PlayerStateMachine.EPlayerState>
     [SerializeField] private float _speed = 5f;
     [SerializeField] private float _rotSpeed = 10f;
     [SerializeField] private Animator _animator;
+    [SerializeField] private PlayerAnimatorManager _playerAnimatorManager;
 
     private PlayerContext _context;
 
@@ -26,12 +27,13 @@ public class PlayerStateMachine : StateManager<PlayerStateMachine.EPlayerState>
     #region State Machine Setup
     private void Awake()
     {
-        ValidateContraints();
-
         _rb = GetComponent<Rigidbody>();
         _animator = GetComponent<Animator>();
+        _playerAnimatorManager = GetComponent<PlayerAnimatorManager>();
 
-        _context = new PlayerContext(_playerCameraTransform, _rb, _speed, _rotSpeed, _animator);
+        ValidateContraints();
+
+        _context = new PlayerContext(_playerCameraTransform, _rb, _speed, _rotSpeed, _animator, _playerAnimatorManager);
 
         InitializeStates();
     }
@@ -49,6 +51,7 @@ public class PlayerStateMachine : StateManager<PlayerStateMachine.EPlayerState>
         Assert.IsNotNull(_rb, "Rigidbody is not assigned!");
         Assert.IsNotNull(_speed, "Speed is not assigned!");
         Assert.IsNotNull(_animator, "Animator is not assigned!");
+        Assert.IsNotNull(_playerAnimatorManager, "Player Animator Manager is not assigned!");
     }
     #endregion
 

@@ -2,15 +2,17 @@ using UnityEngine;
 
 public class PlayerAnimatorManager : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    PlayerStateMachine _playerStateMachine;
 
-    // Update is called once per frame
-    void Update()
+
+    void Awake()
     {
-        
+        _playerStateMachine = GetComponent<PlayerStateMachine>();
+    }
+    public void UpdateAnimationMovementParameters(float horzVal, float vertVal)
+    {
+        _playerStateMachine.GetContext.PlayerAnimator.SetFloat("Horizontal", horzVal);
+        _playerStateMachine.GetContext.PlayerAnimator.SetFloat("Vertical", vertVal);
+
     }
 }

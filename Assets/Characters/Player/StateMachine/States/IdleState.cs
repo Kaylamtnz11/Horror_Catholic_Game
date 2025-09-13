@@ -32,7 +32,7 @@ public class IdleState : PlayerState
     #region Idle Logic
     private void HandleAnimations()
     {
-
+        Context.PlayerAnimatorManager.UpdateAnimationMovementParameters(0, 0);
     }
     #endregion
 
