@@ -12,7 +12,7 @@ public class RunState : PlayerState
     #region Run State Management
     public override void EnterState()
     {
-
+        Debug.Log($"Enter Run State");
     }
 
     public override void ExitState()

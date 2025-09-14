@@ -584,6 +584,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3947314794074309413, guid: 65c387af0d7d065478b39e0153466c74, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1510689169}
+    - targetCorrespondingSourceObject: {fileID: 3947314794074309413, guid: 65c387af0d7d065478b39e0153466c74, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1510689170}
   m_SourcePrefab: {fileID: 100100000, guid: 65c387af0d7d065478b39e0153466c74, type: 3}
 --- !u!4 &1510689164 stripped
 Transform:
@@ -620,7 +623,7 @@ Rigidbody:
   m_UseGravity: 1
   m_IsKinematic: 0
   m_Interpolate: 1
-  m_Constraints: 80
+  m_Constraints: 0
   m_CollisionDetection: 1
 --- !u!114 &1510689167
 MonoBehaviour:
@@ -652,9 +655,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerStateMachine
   _playerCameraTransform: {fileID: 2110285401}
   _rb: {fileID: 1510689166}
-  _speed: 5
+  _speed: 10
   _rotSpeed: 10
   _animator: {fileID: 1510689165}
+  _playerAnimatorManager: {fileID: 1510689170}
 --- !u!136 &1510689169
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -678,6 +682,18 @@ CapsuleCollider:
   m_Height: 1.8017515
   m_Direction: 1
   m_Center: {x: 0.007872835, y: 0.90087575, z: 0.003696084}
+--- !u!114 &1510689170
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 985822799}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc1544355ff2a5e4fa895094c8674d7a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerAnimatorManager
 --- !u!1 &1884022440
 GameObject:
   m_ObjectHideFlags: 0
@@ -907,7 +923,7 @@ MonoBehaviour:
   TargetOffset: {x: 0, y: 0, z: 0}
   TrackerSettings:
     BindingMode: 4
-    PositionDamping: {x: 1, y: 1, z: 1}
+    PositionDamping: {x: 0, y: 0, z: 0}
     AngularDampingMode: 0
     RotationDamping: {x: 1, y: 1, z: 1}
     QuaternionDamping: 1

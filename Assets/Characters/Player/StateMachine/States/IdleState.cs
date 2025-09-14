@@ -9,6 +9,7 @@ public class IdleState : PlayerState
     #region Idle State Management
     public override void EnterState()
     {
+        Debug.Log($"Enter Idle State");
         HandleAnimations();
     }
 
