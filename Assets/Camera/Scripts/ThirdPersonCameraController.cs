@@ -5,10 +5,19 @@ using UnityEngine.InputSystem;
 
 public class ThirdPersonCameraController : MonoBehaviour
 {
+    [Header("Zoom Settings")]
     [SerializeField] private float _zoomSpeed = 2f;
     [SerializeField] private float _zoomLerpSpeed = 10f;
     [SerializeField] private float _minDist = 3f;
     [SerializeField] private float _maxDist = 15f;
+    [SerializeField] private float _defaultDist = 7f;
+
+    [Header("Mouse Settings")]
+    [SerializeField] private bool _invertY = false;
+    [SerializeField] private float _lookSensitivity = 1f;
+    [SerializeField] private float _horizontalInput; // assign from Input Axis Controller
+    [SerializeField] private float _verticalInput;
+    [SerializeField] private InputActionAsset _cmDefault;
 
     private PlayerInputActions _playerInput;
     private CinemachineCamera _cam;
@@ -18,10 +27,14 @@ public class ThirdPersonCameraController : MonoBehaviour
     private float _targetZoom;
     private float _currentZoom;
 
+    private InputAction _lookInput;
+
     private void Awake()
     {
         _cam = GetComponent<CinemachineCamera>();
         _orbital = _cam.GetComponent<CinemachineOrbitalFollow>();
+
+        _lookInput = _cmDefault.FindActionMap("CM Default").FindAction("Look");
     }
 
     private void OnEnable()
@@ -29,6 +42,8 @@ public class ThirdPersonCameraController : MonoBehaviour
         _playerInput = new PlayerInputActions();
         _playerInput.Enable();
         _playerInput.Camera.MouseZoom.performed += HandleMouseScroll;
+
+        _lookInput.Enable();
     }
 
     void Start()
@@ -38,6 +53,7 @@ public class ThirdPersonCameraController : MonoBehaviour
 
         if (_orbital != null)
         {
+            _orbital.Radius = _defaultDist;
             _targetZoom = _currentZoom = _orbital.Radius;
 
         }
@@ -47,6 +63,7 @@ public class ThirdPersonCameraController : MonoBehaviour
     void Update()
     {
         HandleCameraZoom();
+        HandleCameraInversion();
     }
 
     private void OnDisable()
@@ -58,6 +75,13 @@ public class ThirdPersonCameraController : MonoBehaviour
             _playerInput.Dispose();
             _playerInput = null;
         }
+
+        if (_lookInput != null)
+        {
+            _lookInput.Disable();
+            _lookInput.Dispose();
+        }
+
     }
 
     private void HandleMouseScroll(InputAction.CallbackContext context)
@@ -80,6 +104,28 @@ public class ThirdPersonCameraController : MonoBehaviour
         {
             _orbital.Radius = _currentZoom;
 
+        }
+    }
+
+    // This only works if the Cinemachine Input Action Controller Gain = 0 in
+    // the ThirdPersonCamera
+    private void HandleCameraInversion()
+    {
+        if (_lookInput != null)
+        {
+            Vector2 lookAxis = _lookInput.ReadValue<Vector2>();
+
+            // Apply inversion toggle
+            _verticalInput = lookAxis.y * (_invertY ? 1f : -1f);
+            _horizontalInput = lookAxis.x;
+
+
+            // Feed into Cinemachine orbital
+            if (_orbital != null)
+            {
+                _orbital.HorizontalAxis.Value += _horizontalInput * _lookSensitivity * Time.deltaTime;
+                _orbital.VerticalAxis.Value += _verticalInput * _lookSensitivity * Time.deltaTime;
+            }
         }
     }
 }
